@@ -132,4 +132,29 @@ contar_pagos_rechazados_asm:
 
 ; pagoSplitted_t* split_pagos_usuario_asm(list_t* pList, char* usuario);
 split_pagos_usuario_asm:
+    push rbp
+    mov rbp, rsp
 
+    mov r9, rdi
+    mov r10, rsi
+
+    mov rdi, 24
+
+    call malloc     ;hago espacio para el pagoSplitted_t
+
+    mov r11, rax
+    mov rdi, r9
+    mov rsi, r10
+
+    call contar_pagos_aprobados_asm
+
+    mov [r11], rax
+
+    call contar_pagos_rechazados_asm
+
+    mov [r11 + 1], rax
+    
+    
+
+    pop rbp
+    ret
